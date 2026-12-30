@@ -91,7 +91,10 @@
             systemd.services.lemvotes = {
               description = "Lemvotes";
               wantedBy = [ "multi-user.target" ];
-              after = [ "network.target" ];
+              after = [
+                "network.target"
+                "postgresql.target"
+              ];
               environment = cfg.environment // {
                 HOST = cfg.host;
                 PORT = toString cfg.port;
@@ -104,7 +107,9 @@
                 Restart = "on-failure";
                 RestartSec = "5s";
 
-                DynamicUser = true;
+                DynamicUser = false;
+                User = "lemvotes";
+                Group = "lemvotes";
                 NoNewPrivileges = true;
                 PrivateTmp = true;
 
