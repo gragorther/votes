@@ -177,8 +177,11 @@
             mkdir -p "$out/bin"
             cat > "$out/bin/simple" <<EOF
             #!/usr/bin/env bash
-            cd $out/app
-            exec ${nodejs}/bin/node $out/app/index.js
+            cd "$out/app"
+
+            export PRISMA_QUERY_ENGINE_LIBRARY="${prisma-engines}/lib/libquery_engine.node"
+
+            exec ${nodejs}/bin/node "$out/app/index.js"
             EOF
             chmod +x "$out/bin/simple"
 
