@@ -95,6 +95,7 @@
                 "network.target"
                 "postgresql.target"
               ];
+              requires = [ "postgresql.target" ];
               environment = cfg.environment // {
                 HOST = cfg.host;
                 PORT = toString cfg.port;
