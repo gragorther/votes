@@ -96,7 +96,11 @@
                 "postgresql.target"
               ];
               requires = [ "postgresql.target" ];
-              environment = cfg.environment // {
+              environment = {
+                PUBLIC_EXCLUDED_INSTANCES = "asdf,asdf";
+              }
+              // cfg.environment
+              // {
                 HOST = cfg.host;
                 PORT = toString cfg.port;
                 NODE_ENV = "production";
